@@ -2,7 +2,18 @@
   "headers": [
     {
       "source": "/.well-known/apple-app-site-association",
-      "headers": [{ "key": "Content-Type", "value": "application/json" }]
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/shipday/appcast.xml",
+      "destination": "https://txgss5wzzsyvax3z.public.blob.vercel-storage.com/updates/shipday/appcast.xml"
     }
   ]
 }
