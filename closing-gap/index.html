@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Closing Gap — Neural Studio</title>
+<meta name="description" content="A free 10-question diagnostic for consultants and service firms. Six minutes, scored out of 100, and it names the part of your commercial engine leaking the most deals.">
+<link rel="icon" href="/ns.png">
+<meta property="og:title" content="The Closing Gap — a free commercial diagnostic">
+<meta property="og:description" content="Ten questions, six minutes, scored out of 100. Find out where your deals are leaking.">
+<meta property="og:image" content="https://neuralst.com/images/og-closing-gap.jpg">
+<meta property="og:url" content="https://neuralst.com/closing-gap/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: single narrow column, one question per card, sticky score rail at the bottom. */
+:root{
+  --ink:#0b0a12; --ink-2:#131021; --ink-3:#1b1630;
+  --paper:#ece9f5; --paper-dim:#a49cc2; --line:#2e2748;
+  --violet:#8b4ddb; --violet-deep:#722fba; --violet-soft:rgba(139,77,219,.14);
+  --good:#4ad6a8; --warn:#e8b64c; --bad:#e8655f;
+  --display:'Anton',Impact,'Haettenschweiler','Arial Narrow Bold',sans-serif;
+  --body:'Archivo',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--ink);color:var(--paper);font-family:var(--body);line-height:1.55;margin:0}
+.wrap{max-width:46rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 7rem}
+a{color:var(--violet)}
+
+.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.6rem);padding-bottom:2.2rem;background:radial-gradient(120% 150% at 82% 30%,rgba(114,47,186,.5),transparent 62%),var(--ink)}
+.brand{display:flex;align-items:center;gap:.7rem;margin-bottom:2.4rem}
+.brand img{width:44px;height:auto;display:block}
+.brand span{font-weight:700;font-size:.78rem;letter-spacing:.17em;color:var(--paper)}
+.eyebrow{font-size:.72rem;letter-spacing:.2em;font-weight:600;color:var(--violet);margin:0 0 .9rem}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,10vw,4.4rem);line-height:.95;letter-spacing:.01em;margin:0 0 1rem;text-wrap:balance}
+.lede{font-size:1.06rem;color:var(--paper);margin:0 0 1.2rem;max-width:34rem}
+.authority{font-size:.84rem;color:var(--paper-dim);margin:0;max-width:34rem;border-left:2px solid var(--violet-deep);padding-left:.85rem}
+
+.q{border:1px solid var(--line);border-radius:12px;background:var(--ink-2);padding:1.3rem 1.2rem;margin-top:1rem}
+.q-head{display:flex;gap:.75rem;align-items:baseline;margin-bottom:.9rem}
+.q-num{font-family:var(--display);font-size:1.1rem;color:var(--violet);line-height:1;min-width:1.6rem;font-variant-numeric:tabular-nums}
+.q-text{font-weight:600;font-size:1.02rem;margin:0}
+.q-area{font-size:.68rem;letter-spacing:.16em;font-weight:600;color:var(--paper-dim);display:block;margin-top:.3rem}
+.opts{display:flex;flex-direction:column;gap:.45rem}
+.opt{display:flex;gap:.7rem;align-items:flex-start;padding:.6rem .75rem;border:1px solid var(--line);border-radius:9px;cursor:pointer;background:transparent;transition:border-color .14s,background .14s}
+.opt:hover{border-color:var(--violet-deep)}
+.opt input{margin:.28rem 0 0;accent-color:var(--violet);flex:none}
+.opt span{font-size:.93rem;min-width:0}
+.opt.sel{border-color:var(--violet);background:var(--violet-soft)}
+
+#result{margin-top:2.4rem;border:1px solid var(--line);border-radius:14px;background:var(--ink-3);padding:1.6rem 1.3rem}
+.score-row{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.score-num{font-family:var(--display);font-size:clamp(3rem,13vw,4.6rem);line-height:.9}
+.score-of{color:var(--paper-dim);font-size:1rem}
+.verdict{font-weight:700;font-size:1.12rem;margin:.7rem 0 .4rem}
+.bar{height:9px;border-radius:6px;background:#241e3d;overflow:hidden;margin:1rem 0 1.3rem}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--violet-deep),var(--violet));width:100%;transform:scaleX(0);transform-origin:left center;transition:transform .35s ease}
+.weak{border-top:1px solid var(--line);padding-top:1.1rem;margin-top:1.1rem}
+.weak h3{font-size:.7rem;letter-spacing:.18em;color:var(--paper-dim);margin:0 0 .5rem;font-weight:600}
+.weak p{margin:0 0 .5rem}
+.cta{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--line)}
+.cta p{margin:0 0 .9rem}
+.btn{display:inline-block;background:var(--violet-deep);color:#fff;text-decoration:none;font-weight:700;padding:.8rem 1.3rem;border-radius:9px;font-size:.95rem}
+.btn:hover{background:var(--violet)}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem;margin-top:1.2rem}
+.area{border:1px solid var(--line);border-radius:9px;padding:.6rem .7rem;min-width:0}
+.area b{display:block;font-size:.68rem;letter-spacing:.14em;color:var(--paper-dim);font-weight:600}
+.area i{font-style:normal;font-family:var(--display);font-size:1.3rem;display:block;margin-top:.2rem;font-variant-numeric:tabular-nums}
+.rail{position:fixed;left:0;right:0;bottom:0;background:rgba(11,10,18,.94);border-top:1px solid var(--line);backdrop-filter:blur(8px);z-index:10;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:.7rem;padding-bottom:calc(.7rem + env(safe-area-inset-bottom,0px))}
+.rail .inner{max-width:46rem;margin:0 auto;display:flex;align-items:center;gap:1rem;justify-content:space-between}
+.rail small{color:var(--paper-dim);font-size:.8rem}
+.rail b{font-family:var(--display);font-size:1.5rem;font-weight:400;font-variant-numeric:tabular-nums}
+footer{margin-top:2.6rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--paper-dim)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="wrap" style="padding-block:0">
+    <div class="brand"><img id="nsmark" alt="Neural Studio" src="/images/ns-mark.png"><span>NEURAL STUDIO</span></div>
+    <p class="eyebrow">FREE COMMERCIAL DIAGNOSTIC</p>
+    <h1>The Closing Gap</h1>
+    <p class="lede">Ten questions for consultants and service firms who already have clients &mdash; and still can&rsquo;t say why some deals close and others go quiet.</p>
+    <p class="authority">Built on 17 years closing deals at SC Johnson, Cencosud and Banco Falabella, across four countries. Not sales theory.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div id="qs"></div>
+
+  <div id="result" hidden>
+    <div class="score-row"><span class="score-num" id="score">0</span><span class="score-of">out of 100</span></div>
+    <div class="bar"><i id="bar"></i></div>
+    <p class="verdict" id="verdict"></p>
+    <p id="verdict-sub" style="margin:0;color:var(--paper-dim)"></p>
+    <div class="areas" id="areas"></div>
+    <div class="weak">
+      <h3>WHERE THE GAP IS WIDEST</h3>
+      <p id="weak-name" style="font-weight:700"></p>
+      <p id="weak-cost" style="color:var(--paper-dim)"></p>
+    </div>
+    <div class="cta">
+      <p id="cta-line"></p>
+      <a class="btn" href="https://www.linkedin.com/in/sebastian-hortua-leal/" target="_blank" rel="noopener">Send me a DM with the word GAP</a>
+    </div>
+  </div>
+
+  <footer>
+    The Closing Gap is the free version. The <strong>Commercial Audit</strong> is three weeks, fixed price, and ends with a written commercial playbook: your offer in one sentence, your price and how to defend it, the five questions that do the selling on a call, your follow-up sequence, and your pipeline on one page.
+  </footer>
+</div>
+
+<div class="rail"><div class="inner"><small id="progress">0 of 10 answered</small><b id="rail-score">&mdash;</b></div></div>
+
+<script>
+const AREAS = {offer:'OFFER', price:'PRICE', pipeline:'PIPELINE', outreach:'OUTREACH', closing:'CLOSING', retention:'RETENTION'};
+const Q = [
+ {a:'offer', q:'Could a client explain what you do, in one sentence, to someone else?',
+  o:[['They&rsquo;d describe a vague category like &ldquo;consulting&rdquo;',0],['They&rsquo;d get it roughly right, in their own words',3],['Most could repeat it close to how I say it',7],['I have one sentence and I hear it repeated back',10]]},
+ {a:'offer', q:'Before a sales call, does the buyer know what they would actually receive?',
+  o:[['No &mdash; we work it out on the call',0],['I describe it differently each time',3],['I have a standard scope I usually follow',7],['Fixed scope and deliverable, written down, same every time',10]]},
+ {a:'price', q:'When did you last raise your prices?',
+  o:[['Never, or more than three years ago',0],['Two to three years ago',3],['Within the last year',7],['In the last six months, and nobody left',10]]},
+ {a:'price', q:'What happens when a buyer pushes back on price?',
+  o:[['I discount to keep the deal alive',0],['I hold, but I feel bad and sometimes fold',3],['I hold and explain the value',7],['I have a prepared answer for each objection and I use it',10]]},
+ {a:'pipeline', q:'Where does your pipeline live right now?',
+  o:[['In my head',0],['Scattered across email and notes',3],['A spreadsheet I update sometimes',7],['One place, with stages, updated weekly',10]]},
+ {a:'pipeline', q:'Without checking, how many live opportunities do you have?',
+  o:[['No idea',0],['A rough guess, could be off by half',3],['I&rsquo;d be close',7],['I know the number and what each is worth',10]]},
+ {a:'outreach', q:'Where did your last five clients come from?',
+  o:[['All referrals or people I already knew',0],['Mostly referrals, one from somewhere else',3],['A mix of referrals and inbound',7],['A mix I can name, and I can repeat each source on purpose',10]]},
+ {a:'closing', q:'Who can close a deal in your business?',
+  o:[['Only me, and it has to be me',0],['Only me, but I&rsquo;d like that to change',3],['One other person, sometimes',7],['Someone else can run a full sales conversation without me',10]]},
+ {a:'closing', q:'What happens after you send a proposal?',
+  o:[['I wait, and chase when I remember',0],['I follow up once or twice, then let it go',3],['I follow up on a rough rhythm',7],['A written sequence runs whether I feel like it or not',10]]},
+ {a:'retention', q:'What happens when a project ends?',
+  o:[['It ends, and I start looking again',0],['I mention future work if it comes up',3],['I usually propose a next step',7],['There&rsquo;s a defined next engagement I offer every time',10]]}
+];
+const BANDS = [
+ {min:0, t:'Your pipeline runs on luck.', s:'Nothing here is written down, so nothing here can be repeated or handed to anyone else. Every month starts from zero.'},
+ {min:41,t:'One person is holding this together.', s:'You have instincts that work, but they live in your head. That caps the business at your calendar and makes it impossible to sell or delegate.'},
+ {min:61,t:'A real system, with holes in it.', s:'The foundations are there. The leaks are in specific places, and they are costing you deals you have already paid to find.'},
+ {min:81,t:'Mostly built.', s:'You are past the common failures. What is left is tuning: price, follow-up rhythm, and who else can carry a conversation.'}
+];
+const COST = {
+ offer:['Your offer','A buyer who cannot repeat what you do cannot sell you to the partner who signs. Deals die in rooms you are not in.'],
+ price:['Your price','Discounting under pressure is the fastest way to lose margin on work you already won. The number is not the problem; the defence of it is.'],
+ pipeline:['Your pipeline','A pipeline you cannot see is a pipeline you cannot forecast. You find out you have a bad quarter when it has already happened.'],
+ outreach:['Where clients come from','All-referral means someone else controls your revenue. When their network runs dry, so does yours, and you find out late.'],
+ closing:['Your closing process','If you are the only one who can close, the business cannot grow past your calendar and it has no value without you in it.'],
+ retention:['What happens after delivery','Winning a client and then letting them go is paying full acquisition cost for a single project. The second sale is the cheap one.']
+};
+
+const qs = document.getElementById('qs');
+Q.forEach((item,i)=>{
+  const d = document.createElement('div'); d.className='q';
+  d.innerHTML = '<div class="q-head"><span class="q-num">'+String(i+1).padStart(2,'0')+'</span><div style="min-width:0"><p class="q-text">'+item.q+'</p><span class="q-area">'+AREAS[item.a]+'</span></div></div><div class="opts">'+
+    item.o.map((o,j)=>'<label class="opt" data-q="'+i+'" data-v="'+o[1]+'"><input type="radio" name="q'+i+'" id="q'+i+'o'+j+'" value="'+o[1]+'"><span>'+o[0]+'</span></label>').join('')+'</div>';
+  qs.appendChild(d);
+});
+
+const answers = new Array(Q.length).fill(null);
+qs.addEventListener('change', e=>{
+  const lab = e.target.closest('.opt'); if(!lab) return;
+  const qi = +lab.dataset.q;
+  answers[qi] = +lab.dataset.v;
+  lab.parentNode.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+  lab.classList.add('sel');
+  render();
+});
+
+function render(){
+  const done = answers.filter(a=>a!==null).length;
+  document.getElementById('progress').textContent = done+' of '+Q.length+' answered';
+  const total = answers.reduce((s,a)=>s+(a||0),0);
+  document.getElementById('rail-score').textContent = done===Q.length ? total : '—';
+  if(done < Q.length){ document.getElementById('result').hidden = true; return; }
+
+  const byArea = {};
+  Q.forEach((item,i)=>{ (byArea[item.a] = byArea[item.a] || []).push(answers[i]); });
+  const pct = {};
+  Object.keys(byArea).forEach(k=>{ const v=byArea[k]; pct[k]=Math.round(v.reduce((s,x)=>s+x,0)/(v.length*10)*100); });
+
+  document.getElementById('score').textContent = total;
+  document.getElementById('bar').style.transform = 'scaleX('+(total/100)+')';
+  let band = BANDS[0]; BANDS.forEach(b=>{ if(total>=b.min) band=b; });
+  document.getElementById('verdict').textContent = band.t;
+  document.getElementById('verdict-sub').textContent = band.s;
+
+  document.getElementById('areas').innerHTML = Object.keys(pct).map(k=>
+    '<div class="area"><b>'+AREAS[k]+'</b><i style="color:'+(pct[k]<40?'var(--bad)':pct[k]<70?'var(--warn)':'var(--good)')+'">'+pct[k]+'%</i></div>').join('');
+
+  const worst = Object.keys(pct).sort((a,b)=>pct[a]-pct[b])[0];
+  document.getElementById('weak-name').textContent = COST[worst][0]+' — scoring '+pct[worst]+'%';
+  document.getElementById('weak-cost').textContent = COST[worst][1];
+  document.getElementById('cta-line').textContent = 'Want me to walk you through what to fix first? Message me the word GAP on LinkedIn and I will give you a straight read on your score — no pitch, no deck.';
+  document.getElementById('result').hidden = false;
+}
+render();
+</script>
+</body>
+</html>

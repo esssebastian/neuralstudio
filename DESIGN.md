@@ -1,42 +1,77 @@
 ---
 name: Neural Studio
-description: AI-native creative studio — a deep-space void lit by living violet signal
+description: Commercial engine studio — near-black ground, violet signal, condensed display type
 colors:
-  void-black: "#080912"
-  void-black-2: "#0c0d1c"
+  ink: "#0b0a12"
+  ink-2: "#121020"
+  ink-3: "#191530"
   surface: "rgba(255,255,255,0.03)"
-  border: "rgba(255,255,255,0.07)"
-  border-light: "rgba(255,255,255,0.12)"
-  electric-violet: "#7c5cfc"
-  electric-violet-dim: "rgba(124,92,252,0.14)"
-  electric-violet-glow: "rgba(124,92,252,0.3)"
-  signal-cyan: "#22d3ee"
-  text: "#f0f4ff"
-  muted: "rgba(240,244,255,0.5)"
-  muted-2: "rgba(240,244,255,0.3)"
+  border: "#2a2444"
+  border-soft: "#1e1934"
+  violet: "#8b4ddb"
+  violet-deep: "#722fba"
+  violet-pale: "#b795f0"
+  violet-dim: "rgba(114,47,186,0.14)"
+  violet-glow: "rgba(114,47,186,0.55)"
+  text: "#edeaf6"
+  muted: "#a49cc2"
+  muted-2: "#766d96"
+  good: "#4ad6a8"
+  warn: "#e8b64c"
+  bad: "#e8655f"
 typography:
   display:
-    fontFamily: "Archivo Black, sans-serif"
-    fontSize: "clamp(3.2rem, 9vw, 8rem)"
+    fontFamily: "Anton, Impact, sans-serif"
+    fontSize: "clamp(2.9rem, 8.5vw, 5.6rem)"
     fontWeight: 400
-    lineHeight: 0.93
-    letterSpacing: "-0.04em"
+    lineHeight: 0.94
+    letterSpacing: "0.005em"
   headline:
-    fontFamily: "Archivo Black, sans-serif"
-    fontSize: "clamp(2rem, 4.5vw, 3.75rem)"
+    fontFamily: "Anton, Impact, sans-serif"
+    fontSize: "clamp(2rem, 5vw, 3.1rem)"
     fontWeight: 400
-    lineHeight: 1.03
-    letterSpacing: "-0.025em"
+    lineHeight: 1
+  stat:
+    fontFamily: "Anton, Impact, sans-serif"
+    fontSize: "clamp(2.4rem, 6vw, 3.4rem)"
+    fontWeight: 400
+    lineHeight: 1
+  price:
+    fontFamily: "Anton, Impact, sans-serif"
+    fontSize: "2.3rem"
+    fontWeight: 400
+    lineHeight: 1.05
+  sub:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "1.3rem"
+    fontWeight: 600
+  lede:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "1.16rem"
+    fontWeight: 400
+  body-lg:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "1.14rem"
+    fontWeight: 400
   body:
-    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
-    fontSize: "0.98rem"
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "17px"
     fontWeight: 400
-    lineHeight: 1.8
+    lineHeight: 1.6
+  body-sm:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "0.93rem"
+    fontWeight: 400
+    lineHeight: 1.6
+  caption:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "0.86rem"
+    fontWeight: 400
   label:
-    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
-    fontSize: "0.72rem"
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "0.74rem"
     fontWeight: 700
-    letterSpacing: "0.18em"
+    letterSpacing: "0.22em"
 rounded:
   sm: "12px"
   md: "20px"
@@ -50,15 +85,15 @@ spacing:
   section: "9rem"
 components:
   button-primary:
-    backgroundColor: "{colors.electric-violet}"
+    backgroundColor: "{colors.violet-deep}"
     textColor: "#ffffff"
-    rounded: "{rounded.pill}"
-    padding: "0.9rem 2rem"
+    rounded: "{rounded.sm}"
+    padding: "0.95rem 1.5rem"
   button-outline:
     backgroundColor: "transparent"
     textColor: "{colors.text}"
-    rounded: "{rounded.pill}"
-    padding: "0.9rem 2rem"
+    rounded: "{rounded.sm}"
+    padding: "0.95rem 1.5rem"
   input-field:
     backgroundColor: "rgba(255,255,255,0.04)"
     textColor: "{colors.text}"
