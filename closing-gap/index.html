@@ -162,6 +162,22 @@ Q.forEach((item,i)=>{
 });
 
 const answers = new Array(Q.length).fill(null);
+const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function goTo(el, where){
+  if(!el) return;
+  el.scrollIntoView({behavior: REDUCED ? 'auto' : 'smooth', block: where});
+}
+function advanceFrom(qi){
+  // jump to the next question still unanswered; if there are none, show the result
+  for(let i = qi + 1; i < Q.length; i++){
+    if(answers[i] === null) return goTo(qs.children[i], 'center');
+  }
+  for(let i = 0; i < qi; i++){
+    if(answers[i] === null) return goTo(qs.children[i], 'center');
+  }
+  goTo(document.getElementById('result'), 'start');
+}
+
 qs.addEventListener('change', e=>{
   const lab = e.target.closest('.opt'); if(!lab) return;
   const qi = +lab.dataset.q;
@@ -169,6 +185,7 @@ qs.addEventListener('change', e=>{
   lab.parentNode.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
   lab.classList.add('sel');
   render();
+  setTimeout(() => advanceFrom(qi), 260);   // let the selection register before moving
 });
 
 function render(){
