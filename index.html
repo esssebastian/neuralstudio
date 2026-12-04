@@ -173,6 +173,14 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(2rem,5vw,3.1rem);l
 .split .side{min-width:0}
 @media (max-width:48rem){.split{grid-template-columns:1fr}.split .shot{max-width:19rem}}
 
+/* hero film */
+.hero .wrap{position:relative}
+.herogrid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+@media (max-width:60rem){.herogrid{grid-template-columns:1fr;gap:2.2rem}}
+.film{margin:0;min-width:0}
+.film video{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--line);background:#000}
+.film figcaption{margin-top:.7rem;font-size:.86rem;color:var(--dimmer)}
+
 /* email capture */
 .capture{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:2.2rem;max-width:30rem}
 .capture input{flex:1 1 14rem;min-width:0;background:rgba(255,255,255,.05);border:1px solid var(--line);
@@ -211,6 +219,8 @@ footer a{color:var(--dim)}
 
 <header class="hero">
   <div class="wrap">
+    <div class="herogrid">
+      <div class="herocopy">
     <h1>We build the <em>commercial engine</em>.</h1>
     <p class="sub">Most companies don&rsquo;t have a lead problem. They have a <b>closing problem</b> &mdash; and nobody has built them a system to fix it.</p>
     <p class="offer-line">Start with <b>The Closing Gap</b> &mdash; a free, 10-question read on where your deals are leaking.</p>
@@ -222,6 +232,15 @@ footer a{color:var(--dim)}
       <button class="btn" type="submit">Send me The Closing Gap</button>
     </form>
     <p class="formmsg" id="gap-top-msg" role="status" aria-live="polite"></p>
+      </div>
+      <figure class="film">
+        <video controls preload="metadata" playsinline poster="/images/film-poster.jpg" width="1280" height="720">
+          <source src="/images/neural-studio-film.mp4" type="video/mp4">
+          Your browser cannot play this video. <a href="/images/neural-studio-film.mp4">Download it instead.</a>
+        </video>
+        <figcaption>40 seconds. What a closing problem looks like, and what we do about it.</figcaption>
+      </figure>
+    </div>
     <p class="proofline">17 years &nbsp;&middot;&nbsp; 4 countries &nbsp;&middot;&nbsp; 68-store buyer &nbsp;&middot;&nbsp; 2M+ customer campaigns</p>
   </div>
 </header>
