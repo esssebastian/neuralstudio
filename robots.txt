@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# Internal, not for indexing
+Disallow: /blueprint/
+
 Sitemap: https://neuralst.com/sitemap.xml

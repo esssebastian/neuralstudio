@@ -31,6 +31,11 @@ typography:
     fontSize: "clamp(2rem, 5vw, 3.1rem)"
     fontWeight: 400
     lineHeight: 1
+  section-head:
+    fontFamily: "Anton, Impact, sans-serif"
+    fontSize: "clamp(1.7rem, 3.6vw, 2.3rem)"
+    fontWeight: 400
+    lineHeight: 1.05
   stat:
     fontFamily: "Anton, Impact, sans-serif"
     fontSize: "clamp(2.4rem, 6vw, 3.4rem)"
